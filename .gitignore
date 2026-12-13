@@ -1,0 +1,33 @@
+# VS Code
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual Environments
+venv/
+backend/venv/
+
+# Environment Variables
+.env
+*.env
+
+# Backups
+backups/
+
+# Zip Files
+*.zip
+
+# Frontend Build
+dist/
+build/
+
+# Windows
+Thumbs.db
+
+# macOS
+.DS_Store
+
+backend/.git_backend_history/
