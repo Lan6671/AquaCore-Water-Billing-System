@@ -16,7 +16,7 @@ function WaterRates() {
   const loadRates = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:8000/rate-schedules"
+        "https://aquacore-water-billing-system.onrender.com/rate-schedules"
       );
 
       setRates(response.data);
@@ -28,7 +28,7 @@ function WaterRates() {
   const handleView = async (rate) => {
     try {
       const response = await axios.get(
-        `http://localhost:8000/rate-schedules/${rate.rate_schedule_id}`
+        `https://aquacore-water-billing-system.onrender.com/rate-schedules/${rate.rate_schedule_id}`
       );
 
       setSelectedRate(response.data);

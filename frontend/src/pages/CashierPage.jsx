@@ -103,7 +103,7 @@ function CashierPage() {
   const searchCustomer = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:8000/cashier/customer-search",
+        "https://aquacore-water-billing-system.onrender.com/cashier/customer-search",
         {
           params: {
             search_by: searchBy,
@@ -121,7 +121,7 @@ function CashierPage() {
     try {
 
       const response = await axios.get(
-        `http://localhost:8000/cashier/customer-summary/${customerId}`
+        `https://aquacore-water-billing-system.onrender.com/cashier/customer-summary/${customerId}`
       );
 
       console.log(
@@ -140,7 +140,7 @@ function CashierPage() {
   const searchOfficialReceipt = async () => {
   try {
     const response = await axios.get(
-      `http://localhost:8000/official-receipts/details/${orInquiryNo}`
+      `https://aquacore-water-billing-system.onrender.com/official-receipts/details/${orInquiryNo}`
     );
 
     setOrInquiryResult(response.data);
@@ -198,7 +198,7 @@ function CashierPage() {
 
       const paymentResponse =
         await axios.post(
-          "http://localhost:8000/payments/",
+          "https://aquacore-water-billing-system.onrender.com/payments/",
           paymentPayload
         );
 
@@ -218,7 +218,7 @@ function CashierPage() {
       };
 
       await axios.post(
-        "http://localhost:8000/official-receipts/",
+        "https://aquacore-water-billing-system.onrender.com/official-receipts/",
         receiptPayload
       );
       const paymentDetailPayload = {
@@ -232,7 +232,7 @@ function CashierPage() {
       };
 
       await axios.post(
-        "http://localhost:8000/payment-details/",
+        "https://aquacore-water-billing-system.onrender.com/payment-details/",
         paymentDetailPayload
       );
       setLatestReceipt({
@@ -253,7 +253,7 @@ function CashierPage() {
       
 
       await axios.post(
-        `http://localhost:8000/payments/${paymentId}/allocate`
+        `https://aquacore-water-billing-system.onrender.com/payments/${paymentId}/allocate`
       );
 
       alert(
