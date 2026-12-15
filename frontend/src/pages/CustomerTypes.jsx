@@ -5,7 +5,7 @@ function CustomerTypes() {
   const [showForm, setShowForm] = useState(false)
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/customer-types/")
+    fetch("https://aquacore-water-billing-system.onrender.com/customer-types/")
       .then((response) => response.json())
       .then((data) => {
         setCustomerTypes(data)

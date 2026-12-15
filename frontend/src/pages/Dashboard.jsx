@@ -33,24 +33,24 @@ function Dashboard() {
   const [recentBillings, setRecentBillings] = useState([])
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/dashboard/summary")
+    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/summary")
       .then(response => response.json())
       .then(data => {
         console.log("SUMMARY", data)
         setSummary(data)
       })
 
-    fetch("http://127.0.0.1:8000/dashboard/daily-collection")
+    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/daily-collection")
       .then(response => response.json())
       .then(data => {
         setDailyCollection(data)
       })
-    fetch("http://127.0.0.1:8000/dashboard/recent-collections")
+    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/recent-collections")
       .then(response => response.json())
       .then(data => {
         setRecentCollections(data)
       })
-    fetch("http://127.0.0.1:8000/dashboard/recent-billings")
+    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/recent-billings")
       .then(response => response.json())
       .then(data => {
         setRecentBillings(data)

@@ -13,31 +13,31 @@ function ServiceConnections() {
   const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
-  fetch("http://127.0.0.1:8000/service-connections/")
+  fetch("https://aquacore-water-billing-system.onrender.com/service-connections/")
     .then((response) => response.json())
     .then((data) => setServiceConnections(data));
 
-  fetch("http://127.0.0.1:8000/customers/")
+  fetch("https://aquacore-water-billing-system.onrender.com/customers/")
     .then((response) => response.json())
     .then((data) => setCustomers(data));
 
-  fetch("http://127.0.0.1:8000/customer-classes/")
+  fetch("https://aquacore-water-billing-system.onrender.com/customer-classes/")
     .then((response) => response.json())
     .then((data) => setCustomerClasses(data));
 
-  fetch("http://127.0.0.1:8000/zones/")
+  fetch("https://aquacore-water-billing-system.onrender.com/zones/")
     .then((response) => response.json())
     .then((data) => setZones(data));
 
-  fetch("http://127.0.0.1:8000/barangays/")
+  fetch("https://aquacore-water-billing-system.onrender.com/barangays/")
     .then((response) => response.json())
     .then((data) => setBarangays(data));
 
-  fetch("http://127.0.0.1:8000/puroks/")
+  fetch("https://aquacore-water-billing-system.onrender.com/puroks/")
     .then((response) => response.json())
     .then((data) => setPuroks(data));
 
-  fetch("http://127.0.0.1:8000/sitios/")
+  fetch("https://aquacore-water-billing-system.onrender.com/sitios/")
     .then((response) => response.json())
     .then((data) => setSitios(data));
 }, []);

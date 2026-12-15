@@ -8,7 +8,7 @@ function Payments() {
   const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/payments/")
+    fetch("https://aquacore-water-billing-system.onrender.com/payments/")
       .then((response) => response.json())
       .then((data) => {
         setPayments(data);
@@ -17,7 +17,7 @@ function Payments() {
         console.error("Error loading payments:", error);
       });
 
-    fetch("http://127.0.0.1:8000/customers/")
+    fetch("https://aquacore-water-billing-system.onrender.com/customers/")
       .then((response) => response.json())
       .then((data) => {
         setCustomers(data);

@@ -6,7 +6,7 @@ function CustomerLedgerReport() {
   const [customerId, setCustomerId] = useState(1);
 
   const loadLedger = () => {
-    fetch(`http://127.0.0.1:8000/reports/ledger/${customerId}`)
+    fetch(`https://aquacore-water-billing-system.onrender.com/reports/ledger/${customerId}`)
       .then((response) => response.json())
       .then((data) => {
         setLedgerData(data);

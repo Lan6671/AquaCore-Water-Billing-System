@@ -6,7 +6,7 @@ function UnpaidBillsReport() {
   const [search, setSearch] = useState("");
 
   const loadReport = () => {
-    fetch("http://127.0.0.1:8000/reports/unpaid-bills")
+    fetch("https://aquacore-water-billing-system.onrender.com/reports/unpaid-bills")
       .then((response) => response.json())
       .then((data) => {
         console.log("UNPAID BILLS", data);

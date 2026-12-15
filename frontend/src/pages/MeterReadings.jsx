@@ -7,7 +7,7 @@ function MeterReadings() {
   const [serviceConnections, setServiceConnections] = useState([]);
   const [showForm, setShowForm] = useState(false);
   useEffect(() => {
-  fetch("http://127.0.0.1:8000/meter-readings/")
+  fetch("https://aquacore-water-billing-system.onrender.com/meter-readings/")
     .then((response) => response.json())
     .then((data) => {
       setReadings(data);
@@ -19,7 +19,7 @@ function MeterReadings() {
       );
     });
 
-  fetch("http://127.0.0.1:8000/service-connections/")
+  fetch("https://aquacore-water-billing-system.onrender.com/service-connections/")
     .then((response) => response.json())
     .then((data) => {
       setServiceConnections(data);

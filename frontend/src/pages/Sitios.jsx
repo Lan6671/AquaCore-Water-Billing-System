@@ -5,7 +5,7 @@ function Sitios() {
   const [showForm, setShowForm] = useState(false)
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/sitios/")
+    fetch("https://aquacore-water-billing-system.onrender.com/sitios/")
       .then((response) => response.json())
       .then((data) => {
         setSitios(data)

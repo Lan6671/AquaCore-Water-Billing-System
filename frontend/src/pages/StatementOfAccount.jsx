@@ -5,7 +5,7 @@ function StatementOfAccount() {
 
   const generateSOA = () => {
     window.open(
-      `http://127.0.0.1:8000/reports/soa/${serviceConnectionId}/pdf-v2`,
+      `https://aquacore-water-billing-system.onrender.com/reports/soa/${serviceConnectionId}/pdf-v2`,
       "_blank"
     );
   };

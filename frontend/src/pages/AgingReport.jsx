@@ -6,7 +6,7 @@ function AgingReport() {
   const [search, setSearch] = useState("");
 
   const loadAgingReport = () => {
-    fetch("http://127.0.0.1:8000/reports/aging")
+    fetch("https://aquacore-water-billing-system.onrender.com/reports/aging")
       .then((response) => response.json())
       .then((data) => {
         console.log("AGING REPORT", data);

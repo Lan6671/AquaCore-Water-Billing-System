@@ -5,7 +5,7 @@ function CustomerClasses() {
   const [showForm, setShowForm] = useState(false)
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/customer-classes/")
+    fetch("https://aquacore-water-billing-system.onrender.com/customer-classes/")
       .then((response) => response.json())
       .then((data) => {
         setCustomerClasses(data)

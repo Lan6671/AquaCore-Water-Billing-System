@@ -10,7 +10,7 @@ function Billing() {
   const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/billings/")
+    fetch("https://aquacore-water-billing-system.onrender.com/billings/")
       .then((response) => response.json())
       .then((data) => {
         setBillings(data);
@@ -19,13 +19,13 @@ function Billing() {
         console.error("Error loading billings:", error);
       });
   }, []);
-  fetch("http://127.0.0.1:8000/service-connections/")
+  fetch("https://aquacore-water-billing-system.onrender.com/service-connections/")
   .then((response) => response.json())
   .then((data) => {
     setServiceConnections(data);
   });
 
-  fetch("http://127.0.0.1:8000/customers/")
+  fetch("https://aquacore-water-billing-system.onrender.com/customers/")
   .then((response) => response.json())
   .then((data) => {
     setCustomers(data);

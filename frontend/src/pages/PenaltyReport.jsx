@@ -7,13 +7,13 @@ function PenaltyReport() {
   const [search, setSearch] = useState("");
 
   const loadReport = () => {
-    fetch("http://127.0.0.1:8000/penalties/report/details")
+    fetch("https://aquacore-water-billing-system.onrender.com/penalties/report/details")
       .then((response) => response.json())
       .then((data) => {
         setPenalties(data);
       });
 
-    fetch("http://127.0.0.1:8000/penalties/report/summary")
+    fetch("https://aquacore-water-billing-system.onrender.com/penalties/report/summary")
       .then((response) => response.json())
       .then((data) => {
         setSummary(data);

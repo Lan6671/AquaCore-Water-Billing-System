@@ -9,13 +9,13 @@ function CollectionReport() {
   const [dateTo, setDateTo] = useState("");
 
   const loadCollections = () => {
-    fetch("http://127.0.0.1:8000/dashboard/daily-collection")
+    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/daily-collection")
       .then((response) => response.json())
       .then((data) => {
         setDailyCollections(data);
       });
 
-    fetch("http://127.0.0.1:8000/dashboard/recent-collections")
+    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/recent-collections")
       .then((response) => response.json())
       .then((data) => {
         setRecentCollections(data);
