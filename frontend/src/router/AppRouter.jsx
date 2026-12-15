@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import AppLayout from "../layouts/AppLayout";
 
@@ -23,14 +23,17 @@ import StatementOfAccount from "../pages/StatementOfAccount";
 import WaterBillReport from "../pages/WaterBillReport";
 import CashierPage from "../pages/CashierPage";
 import PenaltyReport from "../pages/PenaltyReport";
+import LoginPage from "../pages/LoginPage";
 
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/" element={<AppLayout />}>
-          <Route index element={<Dashboard />} />
+          <Route index element={<Navigate to="/login" replace />} />
+          <Route path="dashboard" element={<Dashboard />} />
 
           <Route path="customers" element={<Customers />} />
           <Route path="zones" element={<Zones />} />
