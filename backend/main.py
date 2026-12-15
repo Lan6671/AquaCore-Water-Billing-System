@@ -67,6 +67,9 @@ from app.routers.cashier_router import (
 )
 from app.database.database import SessionLocal
 from app.services.penalty_service import generate_penalties
+from app.routers.auth_router import (
+    router as auth_router
+)
 
 app = FastAPI(
     title="AquaCore Water Billing System",
@@ -83,6 +86,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth_router)
 app.include_router(cashier_router)
 app.include_router(db_router)
 app.include_router(zone_router)
