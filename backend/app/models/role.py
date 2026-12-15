@@ -4,6 +4,7 @@ from sqlalchemy import String
 from sqlalchemy import Boolean
 from sqlalchemy import DateTime
 
+
 from app.database.database import Base
 
 
@@ -36,3 +37,4 @@ class Role(Base):
     created_at = Column(
         DateTime
     )
+    
