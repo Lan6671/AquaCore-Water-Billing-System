@@ -6,6 +6,8 @@ from app.models.user import User
 from app.models.role import Role
 from app.schemas.login import LoginRequest
 from app.security.passwords import verify_password
+from app.security.jwt_tokens import create_access_token
+from app.security.auth_dependencies import get_current_user
 
 
 router = APIRouter(
@@ -53,10 +55,29 @@ def login(
             detail="User role is unavailable"
         )
 
+    # Generate JWT access token
+    access_token = create_access_token(
+        user_id=user.user_id
+    )
+
     return {
         "success": True,
         "username": user.username,
         "role_id": user.role_id,
         "role_code": role.role_code,
-        "role_name": role.role_name
+        "role_name": role.role_name,
+        "access_token": access_token,
+        "token_type": "bearer"
+    }
+
+
+@router.get("/me")
+def get_my_profile(
+    current_user: User = Depends(get_current_user)
+):
+    return {
+        "user_id": current_user.user_id,
+        "username": current_user.username,
+        "role_id": current_user.role_id,
+        "is_active": current_user.is_active
     }
