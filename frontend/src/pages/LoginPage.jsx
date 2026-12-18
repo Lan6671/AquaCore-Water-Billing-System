@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Eye, EyeOff, Droplets } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 const API_BASE_URL =
   "https://aquacore-water-billing-system.onrender.com";
@@ -14,6 +15,7 @@ const LoginPage = () => {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -33,6 +35,7 @@ const LoginPage = () => {
       );
 
       if (response.data.success === true) {
+        login(response.data);
         navigate("/dashboard", { replace: true });
       } else {
         setError("Login failed. Please try again.");

@@ -1,5 +1,11 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
+import ProtectedRoute from "./ProtectedRoute";
 import AppLayout from "../layouts/AppLayout";
 
 import Dashboard from "../pages/Dashboard";
@@ -25,81 +31,118 @@ import CashierPage from "../pages/CashierPage";
 import PenaltyReport from "../pages/PenaltyReport";
 import LoginPage from "../pages/LoginPage";
 
-
 export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/" element={<AppLayout />}>
-          <Route index element={<Navigate to="/login" replace />} />
-          <Route path="dashboard" element={<Dashboard />} />
 
-          <Route path="customers" element={<Customers />} />
-          <Route path="zones" element={<Zones />} />
-          <Route path="barangays" element={<Barangays />} />
-          <Route path="puroks" element={<Puroks />} />
-          <Route path="sitios" element={<Sitios />} />
-          <Route path="customer-types" element={<CustomerTypes />} />
-          <Route path="customer-classes" element={<CustomerClasses />} />
-          <Route path="water-rates" element={<WaterRates />} />
+        {/* Public Login */}
+        <Route
+          path="/login"
+          element={<LoginPage />}
+        />
 
-          <Route
-            path="service-connections"
-            element={<ServiceConnections />}
-          />
-          <Route
-            path="billing"
-            element={<Billing />}
-          />
-          <Route
-            path="meter-readings"
-            element={<MeterReadings />}   
-          />
-          <Route
-            path="payments"
-            element={<Payments />}
-          />
-          <Route
-            path="reports/aging"
-            element={<AgingReport />}
-          />
+        {/* Protected Routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<AppLayout />}>
 
-          <Route
-            path="reports/unpaid-bills"
-            element={<UnpaidBillsReport />}
-          />
+            <Route
+              index
+              element={<Navigate to="/dashboard" replace />}
+            />
 
-          <Route
-            path="reports/collections"
-            element={<CollectionReport />}
-          />
+            <Route
+              path="dashboard"
+              element={<Dashboard />}
+            />
 
-          <Route
-            path="reports/customer-ledger"
-            element={<CustomerLedgerReport />}
-          />
+            {/* Master Files */}
+            <Route path="customers" element={<Customers />} />
+            <Route path="zones" element={<Zones />} />
+            <Route path="barangays" element={<Barangays />} />
+            <Route path="puroks" element={<Puroks />} />
+            <Route path="sitios" element={<Sitios />} />
 
-          <Route
-            path="reports/soa"
-            element={<StatementOfAccount />}
-          />
+            <Route
+              path="customer-types"
+              element={<CustomerTypes />}
+            />
 
-          <Route
-            path="reports/water-bill"
-            element={<WaterBillReport />}
-          />
-          <Route
-            path="reports/penalties"
-            element={<PenaltyReport />}
-          />
+            <Route
+              path="customer-classes"
+              element={<CustomerClasses />}
+            />
 
-          <Route
-            path="cashier"
-            element={<CashierPage />}
-          />
+            <Route
+              path="water-rates"
+              element={<WaterRates />}
+            />
+
+            {/* Operations */}
+            <Route
+              path="service-connections"
+              element={<ServiceConnections />}
+            />
+
+            <Route
+              path="meter-readings"
+              element={<MeterReadings />}
+            />
+
+            <Route
+              path="billing"
+              element={<Billing />}
+            />
+
+            <Route
+              path="payments"
+              element={<Payments />}
+            />
+
+            <Route
+              path="cashier"
+              element={<CashierPage />}
+            />
+
+            {/* Reports */}
+            <Route
+              path="reports/aging"
+              element={<AgingReport />}
+            />
+
+            <Route
+              path="reports/unpaid-bills"
+              element={<UnpaidBillsReport />}
+            />
+
+            <Route
+              path="reports/collections"
+              element={<CollectionReport />}
+            />
+
+            <Route
+              path="reports/customer-ledger"
+              element={<CustomerLedgerReport />}
+            />
+
+            <Route
+              path="reports/soa"
+              element={<StatementOfAccount />}
+            />
+
+            <Route
+              path="reports/water-bill"
+              element={<WaterBillReport />}
+            />
+
+            <Route
+              path="reports/penalties"
+              element={<PenaltyReport />}
+            />
 
           </Route>
+        </Route>
+
       </Routes>
     </BrowserRouter>
   );

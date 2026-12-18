@@ -1,12 +1,26 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import aquaCoreLogo from "../assets/aquacore-logo.png";
 
 export default function AppLayout() {
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
+
   const activeStyle = {
-  backgroundColor: "#0d6efd",
-  color: "#ffffff",
-  fontWeight: "700",
-};
+    backgroundColor: "#0d6efd",
+    color: "#ffffff",
+    fontWeight: "700",
+  };
+
+  const menuStyle = ({ isActive }) =>
+    isActive ? activeStyle : {};
+
+  const menuClass = "nav-link text-dark px-3 py-2 rounded";
 
   return (
     <div className="container-fluid p-0">
@@ -23,6 +37,7 @@ export default function AppLayout() {
         >
           <div className="p-3">
 
+            {/* Logo */}
             <div className="text-center mb-4">
               <img
                 src={aquaCoreLogo}
@@ -34,10 +49,9 @@ export default function AppLayout() {
                   marginBottom: "10px",
                 }}
               />
-
-              
             </div>
 
+            {/* Dashboard */}
             <div className="mb-3">
               <small
                 className="text-uppercase"
@@ -51,15 +65,13 @@ export default function AppLayout() {
               </small>
 
               <NavLink
-                to="/"
+                to="/dashboard"
                 end
                 className="nav-link mt-2 px-3 py-2 rounded"
                 style={({ isActive }) =>
                   isActive
                     ? activeStyle
-                    : {
-                        color: "#0F4C81",
-                      }
+                    : { color: "#0F4C81" }
                 }
               >
                 Dashboard
@@ -68,229 +80,215 @@ export default function AppLayout() {
 
             <hr />
 
+            {/* Master Files */}
             <div className="mb-3">
-              <small
-                className="text-uppercase text-secondary"
-              >
+              <small className="text-uppercase text-secondary">
                 📁 MASTER FILES
               </small>
 
               <NavLink
                 to="/customers"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 👤 Customers
               </NavLink>
 
               <NavLink
                 to="/zones"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 🗺 Zones
               </NavLink>
 
               <NavLink
                 to="/barangays"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 🏘 Barangays
               </NavLink>
 
               <NavLink
                 to="/puroks"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 📍 Puroks
               </NavLink>
 
               <NavLink
                 to="/sitios"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 📌 Sitios
               </NavLink>
 
               <NavLink
                 to="/customer-types"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 🏷 Customer Types
               </NavLink>
 
               <NavLink
                 to="/customer-classes"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 🏢 Customer Classes
               </NavLink>
+
+              <NavLink
+                to="/water-rates"
+                className={menuClass}
+                style={menuStyle}
+              >
+                🚰 Water Rates
+              </NavLink>
             </div>
 
-            
+            <hr />
 
+            {/* Operations */}
             <div className="mb-3">
-              <small
-                className="text-uppercase text-secondary"
-              >
-                <NavLink
-                  to="/water-rates"
-                  className="nav-link text-dark px-3 py-2 rounded"
-                  style={({ isActive }) =>
-                    isActive ? activeStyle : {}
-                  }
-                >
-                  🚰 Water Rates
-                </NavLink>
-                <hr />
+              <small className="text-uppercase text-secondary">
                 ⚙ OPERATIONS
               </small>
 
               <NavLink
                 to="/service-connections"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 🔌 Service Connections
               </NavLink>
 
               <NavLink
                 to="/meter-readings"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 📟 Meter Readings
               </NavLink>
 
               <NavLink
                 to="/billing"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 🧾 Billing
               </NavLink>
 
               <NavLink
                 to="/payments"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 💳 Payments
               </NavLink>
+
               <NavLink
                 to="/cashier"
-                className="nav-link text-dark px-3 py-2 rounded"
-                style={({ isActive }) =>
-                  isActive ? activeStyle : {}
-                }
+                className={menuClass}
+                style={menuStyle}
               >
                 🏦 Cashier Operations
               </NavLink>
-              <hr />
+            </div>
 
-              <div className="mb-3">
-                <small
-                  className="text-uppercase text-secondary"
-                >
-                  📑 REPORTS
-                </small>
+            <hr />
 
-                <NavLink
-                  to="/reports/aging"
-                  className="nav-link text-dark px-3 py-2 rounded"
-                  style={({ isActive }) =>
-                    isActive ? activeStyle : {}
-                  }
-                >
-                  📊 Aging Report
-                </NavLink>
+            {/* Reports */}
+            <div className="mb-3">
+              <small className="text-uppercase text-secondary">
+                📑 REPORTS
+              </small>
 
-                <NavLink
-                  to="/reports/unpaid-bills"
-                  className="nav-link text-dark px-3 py-2 rounded"
-                  style={({ isActive }) =>
-                    isActive ? activeStyle : {}
-                  }
-                >
-                  📋 Unpaid Bills Report
-                </NavLink>
+              <NavLink
+                to="/reports/aging"
+                className={menuClass}
+                style={menuStyle}
+              >
+                📊 Aging Report
+              </NavLink>
 
-                <NavLink
-                  to="/reports/collections"
-                  className="nav-link text-dark px-3 py-2 rounded"
-                  style={({ isActive }) =>
-                    isActive ? activeStyle : {}
-                  }
-                >
-                  💰 Collection Report
-                </NavLink>
+              <NavLink
+                to="/reports/unpaid-bills"
+                className={menuClass}
+                style={menuStyle}
+              >
+                📋 Unpaid Bills Report
+              </NavLink>
 
-                <NavLink
-                  to="/reports/customer-ledger"
-                  className="nav-link text-dark px-3 py-2 rounded"
-                  style={({ isActive }) =>
-                    isActive ? activeStyle : {}
-                  }
-                >
-                  📒 Customer Ledger
-                </NavLink>
+              <NavLink
+                to="/reports/collections"
+                className={menuClass}
+                style={menuStyle}
+              >
+                💰 Collection Report
+              </NavLink>
 
-                <NavLink
-                  to="/reports/soa"
-                  className="nav-link text-dark px-3 py-2 rounded"
-                  style={({ isActive }) =>
-                    isActive ? activeStyle : {}
-                  }
-                >
-                  🧾 Statement Of Account
-                </NavLink>
+              <NavLink
+                to="/reports/customer-ledger"
+                className={menuClass}
+                style={menuStyle}
+              >
+                📒 Customer Ledger
+              </NavLink>
 
-                <NavLink
-                  to="/reports/water-bill"
-                  className="nav-link text-dark px-3 py-2 rounded"
-                  style={({ isActive }) =>
-                    isActive ? activeStyle : {}
-                  }
-                >
-                  🚰 Water Bill
-                </NavLink>
-                <NavLink
-                  to="/reports/penalties"
-                  className="nav-link text-dark px-3 py-2 rounded"
-                  style={({ isActive }) =>
-                    isActive ? activeStyle : {}
-                  }
-                >
-                  ⚠️ Penalty Report
-                </NavLink>
+              <NavLink
+                to="/reports/soa"
+                className={menuClass}
+                style={menuStyle}
+              >
+                🧾 Statement Of Account
+              </NavLink>
+
+              <NavLink
+                to="/reports/water-bill"
+                className={menuClass}
+                style={menuStyle}
+              >
+                🚰 Water Bill
+              </NavLink>
+
+              <NavLink
+                to="/reports/penalties"
+                className={menuClass}
+                style={menuStyle}
+              >
+                ⚠️ Penalty Report
+              </NavLink>
+            </div>
+
+            <hr />
+
+            {/* Logout Section */}
+            <div className="mt-3 mb-3">
+              <div
+                className="px-3 mb-2"
+                style={{
+                  color: "#0F4C81",
+                  fontSize: "13px",
+                }}
+              >
+                Signed in as:
+                <strong className="ms-1">
+                  {user?.username || "User"}
+                </strong>
               </div>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="btn btn-outline-danger w-100"
+              >
+                Logout
+              </button>
             </div>
 
           </div>
