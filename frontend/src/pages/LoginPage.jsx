@@ -1,17 +1,60 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import { Eye, EyeOff, Droplets } from "lucide-react";
 
+const API_BASE_URL =
+  "https://aquacore-water-billing-system.onrender.com";
+
 const LoginPage = () => {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
-    navigate("/dashboard");
+    if (loading) return;
 
-    
+    setError("");
+    setLoading(true);
+
+    try {
+      const response = await axios.post(
+        `${API_BASE_URL}/auth/login`,
+        {
+          username: username.trim(),
+          password: password,
+        }
+      );
+
+      if (response.data.success === true) {
+        navigate("/dashboard", { replace: true });
+      } else {
+        setError("Login failed. Please try again.");
+      }
+    } catch (err) {
+      if (err.response?.status === 401) {
+        setError("Invalid username or password.");
+      } else if (err.response?.data?.detail) {
+        const detail = err.response.data.detail;
+        setError(
+          typeof detail === "string"
+            ? detail
+            : "Login failed. Please try again."
+        );
+      } else {
+        setError(
+          "Unable to connect to the server. Please try again."
+        );
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -33,6 +76,7 @@ const LoginPage = () => {
           borderRadius: "12px",
           boxShadow: "0 10px 25px rgba(0,0,0,0.12)",
           padding: "40px",
+          boxSizing: "border-box",
         }}
       >
         {/* Logo */}
@@ -69,10 +113,11 @@ const LoginPage = () => {
           </p>
         </div>
 
-        {/* Form */}
+        {/* Login Form */}
         <form onSubmit={handleLogin}>
           <div style={{ marginBottom: "20px" }}>
             <label
+              htmlFor="login-username"
               style={{
                 display: "block",
                 marginBottom: "8px",
@@ -83,21 +128,28 @@ const LoginPage = () => {
             </label>
 
             <input
+              id="login-username"
               type="text"
               placeholder="Enter Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              autoComplete="username"
               required
+              disabled={loading}
               style={{
                 width: "100%",
                 padding: "12px",
                 borderRadius: "8px",
                 border: "1px solid #ccc",
                 fontSize: "14px",
+                boxSizing: "border-box",
               }}
             />
           </div>
 
           <div style={{ marginBottom: "25px" }}>
             <label
+              htmlFor="login-password"
               style={{
                 display: "block",
                 marginBottom: "8px",
@@ -109,20 +161,30 @@ const LoginPage = () => {
 
             <div style={{ position: "relative" }}>
               <input
+                id="login-password"
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
                 required
+                disabled={loading}
                 style={{
                   width: "100%",
                   padding: "12px",
+                  paddingRight: "45px",
                   borderRadius: "8px",
                   border: "1px solid #ccc",
                   fontSize: "14px",
+                  boxSizing: "border-box",
                 }}
               />
 
               <button
                 type="button"
+                aria-label={
+                  showPassword ? "Hide password" : "Show password"
+                }
                 onClick={() => setShowPassword(!showPassword)}
                 style={{
                   position: "absolute",
@@ -134,26 +196,48 @@ const LoginPage = () => {
                   cursor: "pointer",
                 }}
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showPassword ? (
+                  <EyeOff size={18} />
+                ) : (
+                  <Eye size={18} />
+                )}
               </button>
             </div>
           </div>
 
+          {/* Login Error */}
+          {error && (
+            <div
+              role="alert"
+              style={{
+                color: "#b42318",
+                background: "#fff0f0",
+                padding: "12px",
+                borderRadius: "8px",
+                marginBottom: "20px",
+                fontSize: "14px",
+              }}
+            >
+              {error}
+            </div>
+          )}
+
           <button
             type="submit"
+            disabled={loading}
             style={{
               width: "100%",
               padding: "12px",
-              background: "#0d6efd",
+              background: loading ? "#7aaef7" : "#0d6efd",
               color: "#fff",
               border: "none",
               borderRadius: "8px",
               fontSize: "16px",
               fontWeight: "600",
-              cursor: "pointer",
+              cursor: loading ? "not-allowed" : "pointer",
             }}
           >
-            Login
+            {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
