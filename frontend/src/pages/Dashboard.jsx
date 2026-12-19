@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react"
-import DashboardCard from "../components/DashboardCard"
+import { authFetch } from "../authFetch";
+import { useEffect, useState } from "react";
+import DashboardCard from "../components/DashboardCard";
 import BillingCollectionChart from "../components/dashboard/BillingCollectionChart";
 import aquaCoreLogo from "../assets/aquacore-logo.png";
 
@@ -12,9 +13,13 @@ import {
   Title,
   Tooltip,
   Legend
-} from "chart.js"
+} from "chart.js";
 
-import { Line } from "react-chartjs-2"
+import { Line } from "react-chartjs-2";
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://aquacore-water-billing-system.onrender.com";
 
 ChartJS.register(
   CategoryScale,
@@ -24,38 +29,40 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend
-)
+);
 
 function Dashboard() {
-  const [summary, setSummary] = useState(null)
-  const [dailyCollection, setDailyCollection] = useState([])
-  const [recentCollections, setRecentCollections] = useState([])
-  const [recentBillings, setRecentBillings] = useState([])
+  const [summary, setSummary] = useState(null);
+  const [dailyCollection, setDailyCollection] = useState([]);
+  const [recentCollections, setRecentCollections] = useState([]);
+  const [recentBillings, setRecentBillings] = useState([]);
 
   useEffect(() => {
-    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/summary")
+    authFetch(`${API_BASE_URL}/dashboard/summary`)
       .then(response => response.json())
       .then(data => {
-        console.log("SUMMARY", data)
-        setSummary(data)
-      })
+        console.log("SUMMARY", data);
+        setSummary(data);
+      });
 
-    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/daily-collection")
+    authFetch(`${API_BASE_URL}/dashboard/daily-collection`)
       .then(response => response.json())
       .then(data => {
-        setDailyCollection(data)
-      })
-    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/recent-collections")
+        setDailyCollection(data);
+      });
+
+    authFetch(`${API_BASE_URL}/dashboard/recent-collections`)
       .then(response => response.json())
       .then(data => {
-        setRecentCollections(data)
-      })
-    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/recent-billings")
+        setRecentCollections(data);
+      });
+
+    authFetch(`${API_BASE_URL}/dashboard/recent-billings`)
       .then(response => response.json())
       .then(data => {
-        setRecentBillings(data)
-      })    
-  }, [])
+        setRecentBillings(data);
+      });
+  }, []);
 
   const chartData = {
     labels: dailyCollection.map(item => item.date),
@@ -70,7 +77,7 @@ function Dashboard() {
         fill: true
       }
     ]
-  }
+  };
 
   const chartOptions = {
     responsive: true,
@@ -79,7 +86,7 @@ function Dashboard() {
         position: "top"
       }
     }
-  }
+  };
 
   return (
     <>
@@ -92,12 +99,12 @@ function Dashboard() {
       >
         <div className="card-body">
           <div className="row align-items-center justify-content-center">
-              <div
-                className="col-md-9"
-                style={{
-                  textAlign: "center",
-                }}
-              >
+            <div
+              className="col-md-9"
+              style={{
+                textAlign: "center",
+              }}
+            >
               <h2
                 style={{
                   color: "#0F4C81",
@@ -128,8 +135,6 @@ function Dashboard() {
                 Real-Time Water Utility Management Platform
               </div>
             </div>
-
-            
           </div>
         </div>
       </div>
@@ -179,8 +184,8 @@ function Dashboard() {
           })}`}
         />
       </div>
-        <div className="row mb-4">
 
+      <div className="row mb-4">
         <div className="col-lg-6 mb-3">
           <div className="card shadow-sm h-100">
             <div className="card-header">
@@ -202,10 +207,8 @@ function Dashboard() {
             collectionTotal={summary?.monthly_collection ?? 0}
           />
         </div>
+      </div>
 
-      </div>  
-      
-    
       <div
         className="card shadow-sm"
         style={{
@@ -296,7 +299,7 @@ function Dashboard() {
         </div>
       </div>
     </>
-  )
+  );
 }
 
-export default Dashboard
+export default Dashboard;
