@@ -75,7 +75,11 @@ MASTER_READERS = (
 
 BILLING_READERS = (
     BILLING_STAFF
-    | frozenset({"AUDITOR", "CASHIER"})
+    | frozenset({
+        "AUDITOR",
+        "CASHIER",
+        "MANAGEMENT",
+    })
 )
 
 # =====================================================
