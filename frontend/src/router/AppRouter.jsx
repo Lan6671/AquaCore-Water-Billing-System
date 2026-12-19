@@ -7,6 +7,7 @@ import {
 
 import ProtectedRoute from "./ProtectedRoute";
 import AppLayout from "../layouts/AppLayout";
+import { PERMISSIONS } from "../config/permissions";
 
 import Dashboard from "../pages/Dashboard";
 import Customers from "../pages/Customers";
@@ -31,13 +32,6 @@ import CashierPage from "../pages/CashierPage";
 import PenaltyReport from "../pages/PenaltyReport";
 import LoginPage from "../pages/LoginPage";
 
-const ROLES = {
-  MASTER: ["ADMIN"],
-  BILLING: ["ADMIN", "BILLING"],
-  CASHIER: ["ADMIN", "CASHIER"],
-  REPORTS: ["ADMIN", "SUPERVISOR"],
-};
-
 export default function AppRouter() {
   return (
     <BrowserRouter>
@@ -45,7 +39,7 @@ export default function AppRouter() {
         {/* Public Login */}
         <Route path="/login" element={<LoginPage />} />
 
-        {/* All authenticated users */}
+        {/* Authenticated Routes */}
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<AppLayout />}>
             <Route
@@ -58,10 +52,10 @@ export default function AppRouter() {
               element={<Dashboard />}
             />
 
-            {/* Master Files: ADMIN */}
+            {/* Master Files */}
             <Route
               element={
-                <ProtectedRoute allowedRoles={ROLES.MASTER} />
+                <ProtectedRoute allowedRoles={PERMISSIONS.MASTER} />
               }
             >
               <Route path="customers" element={<Customers />} />
@@ -69,98 +63,155 @@ export default function AppRouter() {
               <Route path="barangays" element={<Barangays />} />
               <Route path="puroks" element={<Puroks />} />
               <Route path="sitios" element={<Sitios />} />
+              <Route path="customer-types" element={<CustomerTypes />} />
+              <Route path="customer-classes" element={<CustomerClasses />} />
+              <Route path="water-rates" element={<WaterRates />} />
+            </Route>
 
-              <Route
-                path="customer-types"
-                element={<CustomerTypes />}
-              />
-
-              <Route
-                path="customer-classes"
-                element={<CustomerClasses />}
-              />
-
-              <Route
-                path="water-rates"
-                element={<WaterRates />}
-              />
-
+            {/* Service Connections */}
+            <Route
+              element={
+                <ProtectedRoute
+                  allowedRoles={PERMISSIONS.SERVICE_CONNECTIONS}
+                />
+              }
+            >
               <Route
                 path="service-connections"
                 element={<ServiceConnections />}
               />
             </Route>
 
-            {/* Billing Operations */}
+            {/* Meter Reading */}
             <Route
               element={
-                <ProtectedRoute allowedRoles={ROLES.BILLING} />
+                <ProtectedRoute
+                  allowedRoles={PERMISSIONS.METER_READINGS}
+                />
               }
             >
               <Route
                 path="meter-readings"
                 element={<MeterReadings />}
               />
-
-              <Route
-                path="billing"
-                element={<Billing />}
-              />
             </Route>
 
-            {/* Cashier Operations */}
+            {/* Billing */}
             <Route
               element={
-                <ProtectedRoute allowedRoles={ROLES.CASHIER} />
+                <ProtectedRoute allowedRoles={PERMISSIONS.BILLING} />
               }
             >
-              <Route
-                path="payments"
-                element={<Payments />}
-              />
-
-              <Route
-                path="cashier"
-                element={<CashierPage />}
-              />
+              <Route path="billing" element={<Billing />} />
             </Route>
 
-            {/* Reports */}
+            {/* Payments */}
             <Route
               element={
-                <ProtectedRoute allowedRoles={ROLES.REPORTS} />
+                <ProtectedRoute allowedRoles={PERMISSIONS.PAYMENTS} />
               }
             >
-              <Route
-                path="reports/aging"
-                element={<AgingReport />}
-              />
+              <Route path="payments" element={<Payments />} />
+            </Route>
 
+            {/* Cashier */}
+            <Route
+              element={
+                <ProtectedRoute allowedRoles={PERMISSIONS.CASHIER} />
+              }
+            >
+              <Route path="cashier" element={<CashierPage />} />
+            </Route>
+
+            {/* Aging Report */}
+            <Route
+              element={
+                <ProtectedRoute
+                  allowedRoles={PERMISSIONS.AGING_REPORT}
+                />
+              }
+            >
+              <Route path="reports/aging" element={<AgingReport />} />
+            </Route>
+
+            {/* Unpaid Bills Report */}
+            <Route
+              element={
+                <ProtectedRoute
+                  allowedRoles={PERMISSIONS.UNPAID_BILLS_REPORT}
+                />
+              }
+            >
               <Route
                 path="reports/unpaid-bills"
                 element={<UnpaidBillsReport />}
               />
+            </Route>
 
+            {/* Collection Report */}
+            <Route
+              element={
+                <ProtectedRoute
+                  allowedRoles={PERMISSIONS.COLLECTION_REPORT}
+                />
+              }
+            >
               <Route
                 path="reports/collections"
                 element={<CollectionReport />}
               />
+            </Route>
 
+            {/* Customer Ledger */}
+            <Route
+              element={
+                <ProtectedRoute
+                  allowedRoles={PERMISSIONS.CUSTOMER_LEDGER}
+                />
+              }
+            >
               <Route
                 path="reports/customer-ledger"
                 element={<CustomerLedgerReport />}
               />
+            </Route>
 
+            {/* Statement of Account */}
+            <Route
+              element={
+                <ProtectedRoute
+                  allowedRoles={PERMISSIONS.SOA_REPORT}
+                />
+              }
+            >
               <Route
                 path="reports/soa"
                 element={<StatementOfAccount />}
               />
+            </Route>
 
+            {/* Water Bill Report */}
+            <Route
+              element={
+                <ProtectedRoute
+                  allowedRoles={PERMISSIONS.WATER_BILL_REPORT}
+                />
+              }
+            >
               <Route
                 path="reports/water-bill"
                 element={<WaterBillReport />}
               />
+            </Route>
 
+            {/* Penalty Report */}
+            <Route
+              element={
+                <ProtectedRoute
+                  allowedRoles={PERMISSIONS.PENALTY_REPORT}
+                />
+              }
+            >
               <Route
                 path="reports/penalties"
                 element={<PenaltyReport />}
@@ -169,7 +220,7 @@ export default function AppRouter() {
           </Route>
         </Route>
 
-        {/* Unknown routes */}
+        {/* Unknown Routes */}
         <Route
           path="*"
           element={<Navigate to="/" replace />}

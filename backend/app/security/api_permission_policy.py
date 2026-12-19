@@ -1,27 +1,86 @@
-# AquaCore Phase 7 - Stage 2
-# Central API Role Authorization Policy
+"""
+AquaCore - Consolidated RBAC Authorization Policy
+
+Stage 3: Centralized API Permissions
+
+Security principles:
+- Explicit role authorization
+- HTTP method restrictions
+- Default deny
+- Protected financial transactions
+- Administrative access preservation
+"""
+
+# =====================================================
+# ROLE DEFINITIONS
+# =====================================================
 
 ALL_ROLES = frozenset({
-    "ADMIN", "SUPERVISOR", "BILLING",
-    "CASHIER", "METER_READER",
-    "AUDITOR", "MANAGEMENT",
+    "ADMIN",
+    "SUPERVISOR",
+    "BILLING",
+    "CASHIER",
+    "METER_READER",
+    "AUDITOR",
+    "MANAGEMENT",
 })
 
 ADMIN_ONLY = frozenset({"ADMIN"})
-MANAGERS = frozenset({"ADMIN", "SUPERVISOR"})
+
+MANAGERS = frozenset({
+    "ADMIN",
+    "SUPERVISOR",
+})
+
 BILLING_STAFF = frozenset({
-    "ADMIN", "SUPERVISOR", "BILLING"
+    "ADMIN",
+    "SUPERVISOR",
+    "BILLING",
 })
+
 CASHIER_STAFF = frozenset({
-    "ADMIN", "SUPERVISOR", "CASHIER"
+    "ADMIN",
+    "SUPERVISOR",
+    "CASHIER",
 })
+
 READING_STAFF = frozenset({
-    "ADMIN", "SUPERVISOR", "METER_READER"
+    "ADMIN",
+    "SUPERVISOR",
+    "METER_READER",
 })
+
 REPORT_USERS = frozenset({
-    "ADMIN", "SUPERVISOR", "AUDITOR",
-    "MANAGEMENT", "BILLING", "CASHIER"
+    "ADMIN",
+    "SUPERVISOR",
+    "BILLING",
+    "CASHIER",
+    "AUDITOR",
+    "MANAGEMENT",
 })
+
+FINANCIAL_READERS = frozenset({
+    "ADMIN",
+    "SUPERVISOR",
+    "CASHIER",
+    "AUDITOR",
+})
+
+MASTER_READERS = (
+    MANAGERS
+    | BILLING_STAFF
+    | CASHIER_STAFF
+    | READING_STAFF
+)
+
+BILLING_READERS = (
+    BILLING_STAFF
+    | frozenset({"AUDITOR", "CASHIER"})
+)
+
+# =====================================================
+# API PREFIX GROUPS
+# =====================================================
 
 FINANCIAL_PREFIXES = (
     "/payments",
@@ -33,27 +92,40 @@ FINANCIAL_PREFIXES = (
 )
 
 MASTER_PREFIXES = (
-    "/zones", "/barangays", "/puroks", "/sitios",
-    "/customers", "/customer-types",
-    "/customer-classes", "/service-connections",
-    "/meters", "/meter-installations",
+    "/zones",
+    "/barangays",
+    "/puroks",
+    "/sitios",
+    "/customers",
+    "/customer-types",
+    "/customer-classes",
+    "/service-connections",
+    "/meters",
+    "/meter-installations",
     "/rate-schedules",
 )
 
 READING_PREFIXES = (
-    "/reading-batches", "/meter-readings",
+    "/reading-batches",
+    "/meter-readings",
 )
 
 BILLING_PREFIXES = (
-    "/billing-batches", "/billings",
-    "/billing-details", "/billing-engine",
+    "/billing-batches",
+    "/billings",
+    "/billing-details",
+    "/billing-engine",
     "/penalties",
 )
 
 SERVICE_PREFIXES = (
-    "/disconnections", "/reconnections",
+    "/disconnections",
+    "/reconnections",
 )
 
+# =====================================================
+# HELPERS
+# =====================================================
 
 def matches(path: str, prefixes: tuple) -> bool:
     return any(
@@ -62,101 +134,188 @@ def matches(path: str, prefixes: tuple) -> bool:
     )
 
 
+# =====================================================
+# CENTRAL AUTHORIZATION POLICY
+# =====================================================
+
 def allowed_roles(method: str, path: str):
     method = method.upper()
 
-    # Public endpoints
+    # -------------------------------------------------
+    # PUBLIC ENDPOINTS
+    # -------------------------------------------------
+
     if (method, path) in {
         ("POST", "/auth/login"),
         ("GET", "/"),
     }:
         return ALL_ROLES
 
+    # -------------------------------------------------
+    # AUTHENTICATED USER PROFILE
+    # -------------------------------------------------
+
     if method == "GET" and path == "/auth/me":
         return ALL_ROLES
 
-    # Diagnostic endpoint
+    # -------------------------------------------------
+    # DIAGNOSTIC ENDPOINT
+    # -------------------------------------------------
+
     if path == "/db-test":
         return frozenset()
 
-    # Ledger is read-only over direct HTTP.
-    # Mutations belong in validated business workflows.
-    if matches(path, ("/ledger-transactions",)):
+    # -------------------------------------------------
+    # DASHBOARD
+    # -------------------------------------------------
+
+    if matches(path, ("/dashboard",)):
         if method == "GET":
-            return CASHIER_STAFF | frozenset({"AUDITOR"})
+            return ALL_ROLES
+
         return frozenset()
 
-    # Cashier session management is operational.
-    # Preserve existing session-opening and closing permissions.
+    # -------------------------------------------------
+    # CUSTOMER LEDGER
+    # Direct mutation prohibited
+    # -------------------------------------------------
+
+    if matches(path, ("/ledger-transactions",)):
+        if method == "GET":
+            return FINANCIAL_READERS
+
+        return frozenset()
+
+    # -------------------------------------------------
+    # CASHIER SESSION MANAGEMENT
+    # -------------------------------------------------
+
     if matches(path, ("/cashier-sessions",)):
         if method in {"GET", "POST", "PUT"}:
             return CASHIER_STAFF
+
         return frozenset()
 
-    # Financial transaction records
-    if matches(path, FINANCIAL_PREFIXES):
-        if method == "GET":
-            return CASHIER_STAFF | frozenset({"AUDITOR"})
+    # -------------------------------------------------
+    # FINANCIAL TRANSACTION RECORDS
+    # -------------------------------------------------
 
-        # Disable direct modification of financial records.
+    if matches(path, FINANCIAL_PREFIXES):
+
+        if method == "GET":
+            return FINANCIAL_READERS
+
+        # Direct modification prohibited
         if method in {"PUT", "PATCH", "DELETE"}:
             return frozenset()
 
-        # Preserve existing creation/allocation workflow.
+        # Existing validated creation workflows
         if method == "POST":
             return CASHIER_STAFF
 
         return frozenset()
 
-    # Master files
+    # -------------------------------------------------
+    # MASTER FILES
+    # -------------------------------------------------
+
     if matches(path, MASTER_PREFIXES):
+
         if method == "GET":
-            return ALL_ROLES
+            return MASTER_READERS
+
         if method == "DELETE":
             return ADMIN_ONLY
-        return MANAGERS
 
-    # Meter reading
-    if matches(path, READING_PREFIXES):
-        if method == "GET":
-            return READING_STAFF | BILLING_STAFF
-        if method == "DELETE":
-            return ADMIN_ONLY
-        return READING_STAFF
+        if method in {"POST", "PUT", "PATCH"}:
+            return MANAGERS
 
-    # Billing
-    if matches(path, BILLING_PREFIXES):
-        if method == "GET":
-            return BILLING_STAFF | frozenset({
-                "AUDITOR", "CASHIER"
-            })
-        if method == "DELETE":
-            return frozenset()
-        return BILLING_STAFF
-
-    # Service connections lifecycle actions
-    if matches(path, SERVICE_PREFIXES):
-        if method == "GET":
-            return MANAGERS | frozenset({"CASHIER"})
-        if method == "DELETE":
-            return frozenset()
-        return MANAGERS
-
-    # Reporting
-    if matches(path, ("/reports", "/dashboard")):
-        if method == "GET":
-            return REPORT_USERS
         return frozenset()
 
-    # Atomic cashier collection
+    # -------------------------------------------------
+    # METER READING
+    # -------------------------------------------------
+
+    if matches(path, READING_PREFIXES):
+
+        if method == "GET":
+            return READING_STAFF | BILLING_STAFF
+
+        if method == "DELETE":
+            return ADMIN_ONLY
+
+        if method in {"POST", "PUT", "PATCH"}:
+            return READING_STAFF
+
+        return frozenset()
+
+    # -------------------------------------------------
+    # BILLING
+    # -------------------------------------------------
+
+    if matches(path, BILLING_PREFIXES):
+
+        if method == "GET":
+            return BILLING_READERS
+
+        if method == "DELETE":
+            return frozenset()
+
+        if method in {"POST", "PUT", "PATCH"}:
+            return BILLING_STAFF
+
+        return frozenset()
+
+    # -------------------------------------------------
+    # SERVICE CONNECTION LIFECYCLE
+    # -------------------------------------------------
+
+    if matches(path, SERVICE_PREFIXES):
+
+        if method == "GET":
+            return MANAGERS | frozenset({"CASHIER"})
+
+        if method == "DELETE":
+            return frozenset()
+
+        if method in {"POST", "PUT", "PATCH"}:
+            return MANAGERS
+
+        return frozenset()
+
+    # -------------------------------------------------
+    # REPORTING
+    # Existing generic reporting authorization.
+    # Per-report API paths must be verified separately.
+    # -------------------------------------------------
+
+    if matches(path, ("/reports",)):
+
+        if method == "GET":
+            return REPORT_USERS
+
+        return frozenset()
+
+    # -------------------------------------------------
+    # ATOMIC CASHIER COLLECTION
+    # -------------------------------------------------
+
     if method == "POST" and path == "/cashier/receive-payment":
         return CASHIER_STAFF
 
-    # Cashier inquiry
+    # -------------------------------------------------
+    # CASHIER INQUIRY
+    # -------------------------------------------------
+
     if matches(path, ("/cashier",)):
+
         if method == "GET":
             return CASHIER_STAFF
+
         return frozenset()
 
-    # Fail closed
+    # -------------------------------------------------
+    # DEFAULT DENY
+    # -------------------------------------------------
+
     return frozenset()

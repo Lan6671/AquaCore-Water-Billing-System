@@ -1,53 +1,99 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { PERMISSIONS } from "../config/permissions";
 import aquaCoreLogo from "../assets/aquacore-logo.png";
+
+// =====================================================
+// AQUACORE ROLE-BASED SIDEBAR CONFIGURATION
+// Uses centralized permissions shared with AppRouter
+// =====================================================
 
 const MENU_SECTIONS = [
   {
     title: "📁 MASTER FILES",
-    roles: ["ADMIN"],
+    roles: PERMISSIONS.MASTER,
     items: [
-      { label: "👤 Customers", path: "/customers" },
-      { label: "🗺 Zones", path: "/zones" },
-      { label: "🏘 Barangays", path: "/barangays" },
-      { label: "📍 Puroks", path: "/puroks" },
-      { label: "📌 Sitios", path: "/sitios" },
-      { label: "🏷 Customer Types", path: "/customer-types" },
-      { label: "🏢 Customer Classes", path: "/customer-classes" },
-      { label: "🚰 Water Rates", path: "/water-rates" },
+      {
+        label: "👤 Customers",
+        path: "/customers",
+        roles: PERMISSIONS.MASTER,
+      },
+      {
+        label: "🗺️ Zones",
+        path: "/zones",
+        roles: PERMISSIONS.MASTER,
+      },
+      {
+        label: "🏘️ Barangays",
+        path: "/barangays",
+        roles: PERMISSIONS.MASTER,
+      },
+      {
+        label: "🏠 Puroks",
+        path: "/puroks",
+        roles: PERMISSIONS.MASTER,
+      },
+      {
+        label: "📍 Sitios",
+        path: "/sitios",
+        roles: PERMISSIONS.MASTER,
+      },
+      {
+        label: "🏷️ Customer Types",
+        path: "/customer-types",
+        roles: PERMISSIONS.MASTER,
+      },
+      {
+        label: "🏷️ Customer Classes",
+        path: "/customer-classes",
+        roles: PERMISSIONS.MASTER,
+      },
+      {
+        label: "🚰 Water Rates",
+        path: "/water-rates",
+        roles: PERMISSIONS.MASTER,
+      },
     ],
   },
+
   {
-    title: "⚙ OPERATIONS",
-    roles: ["ADMIN", "SUPERVISOR", "BILLING", "CASHIER", "METER_READER"],
+    title: "⚙️ OPERATIONS",
+    roles: [
+      "ADMIN",
+      "SUPERVISOR",
+      "BILLING",
+      "CASHIER",
+      "METER_READER",
+    ],
     items: [
       {
         label: "🔌 Service Connections",
         path: "/service-connections",
-        roles: ["ADMIN", "SUPERVISOR", "BILLING"],
+        roles: PERMISSIONS.SERVICE_CONNECTIONS,
       },
       {
         label: "📟 Meter Readings",
         path: "/meter-readings",
-        roles: ["ADMIN", "SUPERVISOR", "BILLING", "METER_READER"],
+        roles: PERMISSIONS.METER_READINGS,
       },
       {
         label: "🧾 Billing",
         path: "/billing",
-        roles: ["ADMIN", "SUPERVISOR", "BILLING"],
+        roles: PERMISSIONS.BILLING,
       },
       {
         label: "💳 Payments",
         path: "/payments",
-        roles: ["ADMIN", "SUPERVISOR"],
+        roles: PERMISSIONS.PAYMENTS,
       },
       {
         label: "🏦 Cashier Operations",
         path: "/cashier",
-        roles: ["ADMIN", "SUPERVISOR", "CASHIER"],
+        roles: PERMISSIONS.CASHIER,
       },
     ],
   },
+
   {
     title: "📑 REPORTS",
     roles: [
@@ -62,41 +108,45 @@ const MENU_SECTIONS = [
       {
         label: "📊 Aging Report",
         path: "/reports/aging",
-        roles: ["ADMIN", "SUPERVISOR", "BILLING", "AUDITOR", "MANAGEMENT"],
+        roles: PERMISSIONS.AGING_REPORT,
       },
       {
         label: "📋 Unpaid Bills Report",
         path: "/reports/unpaid-bills",
-        roles: ["ADMIN", "SUPERVISOR", "BILLING", "AUDITOR", "MANAGEMENT"],
+        roles: PERMISSIONS.UNPAID_BILLS_REPORT,
       },
       {
         label: "💰 Collection Report",
         path: "/reports/collections",
-        roles: ["ADMIN", "SUPERVISOR", "CASHIER", "AUDITOR", "MANAGEMENT"],
+        roles: PERMISSIONS.COLLECTION_REPORT,
       },
       {
         label: "📒 Customer Ledger",
         path: "/reports/customer-ledger",
-        roles: ["ADMIN", "SUPERVISOR", "CASHIER", "AUDITOR", "MANAGEMENT"],
+        roles: PERMISSIONS.CUSTOMER_LEDGER,
       },
       {
-        label: "🧾 Statement Of Account",
+        label: "🧾 Statement of Account",
         path: "/reports/soa",
-        roles: ["ADMIN", "SUPERVISOR", "AUDITOR", "MANAGEMENT"],
+        roles: PERMISSIONS.SOA_REPORT,
       },
       {
         label: "🚰 Water Bill",
         path: "/reports/water-bill",
-        roles: ["ADMIN", "SUPERVISOR", "AUDITOR", "MANAGEMENT"],
+        roles: PERMISSIONS.WATER_BILL_REPORT,
       },
       {
         label: "⚠️ Penalty Report",
         path: "/reports/penalties",
-        roles: ["ADMIN", "SUPERVISOR", "BILLING", "AUDITOR", "MANAGEMENT"],
+        roles: PERMISSIONS.PENALTY_REPORT,
       },
     ],
   },
 ];
+
+// =====================================================
+// MAIN APPLICATION LAYOUT
+// =====================================================
 
 export default function AppLayout() {
   const navigate = useNavigate();
@@ -104,11 +154,13 @@ export default function AppLayout() {
 
   const roleCode = user?.role_code || "";
 
+  // Logout
   const handleLogout = () => {
     logout();
     navigate("/login", { replace: true });
   };
 
+  // Active menu styling
   const activeStyle = {
     backgroundColor: "#0d6efd",
     color: "#ffffff",
@@ -120,14 +172,18 @@ export default function AppLayout() {
 
   const menuClass = "nav-link px-3 py-2 rounded";
 
+  // Centralized role access checking
   const hasAccess = (roles = []) =>
-  roleCode === "ADMIN" || roles.includes(roleCode);
+    roleCode === "ADMIN" || roles.includes(roleCode);
 
   return (
     <div className="container-fluid p-0">
       <div className="row g-0">
 
-        {/* Sidebar */}
+        {/* ==========================================
+            SIDEBAR
+        ========================================== */}
+
         <div
           className="col-md-3 col-lg-2"
           style={{
@@ -153,16 +209,11 @@ export default function AppLayout() {
               />
             </div>
 
-            {/* Dashboard */}
-            {hasAccess([
-              "ADMIN",
-              "SUPERVISOR",
-              "BILLING",
-              "CASHIER",
-              "METER_READER",
-              "AUDITOR",
-              "MANAGEMENT",
-            ]) && (
+            {/* ======================================
+                DASHBOARD
+            ====================================== */}
+
+            {hasAccess(PERMISSIONS.DASHBOARD) && (
               <div className="mb-3">
                 <small
                   className="text-uppercase"
@@ -186,7 +237,10 @@ export default function AppLayout() {
               </div>
             )}
 
-            {/* Role-Based Sections */}
+            {/* ======================================
+                ROLE-BASED MENU SECTIONS
+            ====================================== */}
+
             {MENU_SECTIONS.map((section) => {
               if (!hasAccess(section.roles)) {
                 return null;
@@ -208,7 +262,9 @@ export default function AppLayout() {
                   <div className="mb-3">
                     <small
                       className="text-uppercase text-secondary"
-                      style={{ fontWeight: "600" }}
+                      style={{
+                        fontWeight: "600",
+                      }}
                     >
                       {section.title}
                     </small>
@@ -228,7 +284,10 @@ export default function AppLayout() {
               );
             })}
 
-            {/* Logged-in User and Logout */}
+            {/* ======================================
+                LOGGED-IN USER INFORMATION
+            ====================================== */}
+
             <hr />
 
             <div className="mt-3 mb-3">
@@ -255,6 +314,7 @@ export default function AppLayout() {
                 Role: {user?.role_name || roleCode || "Unknown"}
               </div>
 
+              {/* Logout */}
               <button
                 type="button"
                 onClick={handleLogout}
@@ -267,7 +327,10 @@ export default function AppLayout() {
           </div>
         </div>
 
-        {/* Content Area */}
+        {/* ==========================================
+            MAIN CONTENT AREA
+        ========================================== */}
+
         <div
           className="col-md-9 col-lg-10"
           style={{
