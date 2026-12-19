@@ -120,8 +120,8 @@ export default function AppLayout() {
 
   const menuClass = "nav-link px-3 py-2 rounded";
 
-  const hasAccess = (roles) =>
-    roles.includes(roleCode);
+  const hasAccess = (roles = []) =>
+  roleCode === "ADMIN" || roles.includes(roleCode);
 
   return (
     <div className="container-fluid p-0">

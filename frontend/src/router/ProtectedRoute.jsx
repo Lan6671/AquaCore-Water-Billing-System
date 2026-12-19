@@ -12,6 +12,7 @@ export default function ProtectedRoute({
   const { user } = useAuth();
   const location = useLocation();
 
+  // Require authentication
   if (!user) {
     return (
       <Navigate
@@ -22,6 +23,12 @@ export default function ProtectedRoute({
     );
   }
 
+  // Administrator has full frontend route access
+  if (user.role_code === "ADMIN") {
+    return <Outlet />;
+  }
+
+  // Enforce permissions for other roles
   if (
     allowedRoles.length > 0 &&
     !allowedRoles.includes(user.role_code)
