@@ -71,9 +71,13 @@ from app.routers.auth_router import (
     router as auth_router
 )
 
+from fastapi import Depends
+from app.security.api_security_guard import enforce_api_security
+
 app = FastAPI(
     title="AquaCore Water Billing System",
-    version="1.0.0"
+    version="1.0.0",
+    dependencies=[Depends(enforce_api_security)]
 )
 app.add_middleware(
     CORSMiddleware,

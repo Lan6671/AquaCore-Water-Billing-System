@@ -6,6 +6,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 import App from "./App.jsx";
 import { AuthProvider } from "./context/AuthContext";
+import "./apiAuth";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

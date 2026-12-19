@@ -31,21 +31,23 @@ import CashierPage from "../pages/CashierPage";
 import PenaltyReport from "../pages/PenaltyReport";
 import LoginPage from "../pages/LoginPage";
 
+const ROLES = {
+  MASTER: ["ADMIN"],
+  BILLING: ["ADMIN", "BILLING"],
+  CASHIER: ["ADMIN", "CASHIER"],
+  REPORTS: ["ADMIN", "SUPERVISOR"],
+};
+
 export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* Public Login */}
-        <Route
-          path="/login"
-          element={<LoginPage />}
-        />
+        <Route path="/login" element={<LoginPage />} />
 
-        {/* Protected Routes */}
+        {/* All authenticated users */}
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<AppLayout />}>
-
             <Route
               index
               element={<Navigate to="/dashboard" replace />}
@@ -56,93 +58,122 @@ export default function AppRouter() {
               element={<Dashboard />}
             />
 
-            {/* Master Files */}
-            <Route path="customers" element={<Customers />} />
-            <Route path="zones" element={<Zones />} />
-            <Route path="barangays" element={<Barangays />} />
-            <Route path="puroks" element={<Puroks />} />
-            <Route path="sitios" element={<Sitios />} />
-
+            {/* Master Files: ADMIN */}
             <Route
-              path="customer-types"
-              element={<CustomerTypes />}
-            />
+              element={
+                <ProtectedRoute allowedRoles={ROLES.MASTER} />
+              }
+            >
+              <Route path="customers" element={<Customers />} />
+              <Route path="zones" element={<Zones />} />
+              <Route path="barangays" element={<Barangays />} />
+              <Route path="puroks" element={<Puroks />} />
+              <Route path="sitios" element={<Sitios />} />
 
-            <Route
-              path="customer-classes"
-              element={<CustomerClasses />}
-            />
+              <Route
+                path="customer-types"
+                element={<CustomerTypes />}
+              />
 
-            <Route
-              path="water-rates"
-              element={<WaterRates />}
-            />
+              <Route
+                path="customer-classes"
+                element={<CustomerClasses />}
+              />
 
-            {/* Operations */}
-            <Route
-              path="service-connections"
-              element={<ServiceConnections />}
-            />
+              <Route
+                path="water-rates"
+                element={<WaterRates />}
+              />
 
-            <Route
-              path="meter-readings"
-              element={<MeterReadings />}
-            />
+              <Route
+                path="service-connections"
+                element={<ServiceConnections />}
+              />
+            </Route>
 
+            {/* Billing Operations */}
             <Route
-              path="billing"
-              element={<Billing />}
-            />
+              element={
+                <ProtectedRoute allowedRoles={ROLES.BILLING} />
+              }
+            >
+              <Route
+                path="meter-readings"
+                element={<MeterReadings />}
+              />
 
-            <Route
-              path="payments"
-              element={<Payments />}
-            />
+              <Route
+                path="billing"
+                element={<Billing />}
+              />
+            </Route>
 
+            {/* Cashier Operations */}
             <Route
-              path="cashier"
-              element={<CashierPage />}
-            />
+              element={
+                <ProtectedRoute allowedRoles={ROLES.CASHIER} />
+              }
+            >
+              <Route
+                path="payments"
+                element={<Payments />}
+              />
+
+              <Route
+                path="cashier"
+                element={<CashierPage />}
+              />
+            </Route>
 
             {/* Reports */}
             <Route
-              path="reports/aging"
-              element={<AgingReport />}
-            />
+              element={
+                <ProtectedRoute allowedRoles={ROLES.REPORTS} />
+              }
+            >
+              <Route
+                path="reports/aging"
+                element={<AgingReport />}
+              />
 
-            <Route
-              path="reports/unpaid-bills"
-              element={<UnpaidBillsReport />}
-            />
+              <Route
+                path="reports/unpaid-bills"
+                element={<UnpaidBillsReport />}
+              />
 
-            <Route
-              path="reports/collections"
-              element={<CollectionReport />}
-            />
+              <Route
+                path="reports/collections"
+                element={<CollectionReport />}
+              />
 
-            <Route
-              path="reports/customer-ledger"
-              element={<CustomerLedgerReport />}
-            />
+              <Route
+                path="reports/customer-ledger"
+                element={<CustomerLedgerReport />}
+              />
 
-            <Route
-              path="reports/soa"
-              element={<StatementOfAccount />}
-            />
+              <Route
+                path="reports/soa"
+                element={<StatementOfAccount />}
+              />
 
-            <Route
-              path="reports/water-bill"
-              element={<WaterBillReport />}
-            />
+              <Route
+                path="reports/water-bill"
+                element={<WaterBillReport />}
+              />
 
-            <Route
-              path="reports/penalties"
-              element={<PenaltyReport />}
-            />
-
+              <Route
+                path="reports/penalties"
+                element={<PenaltyReport />}
+              />
+            </Route>
           </Route>
         </Route>
 
+        {/* Unknown routes */}
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
       </Routes>
     </BrowserRouter>
   );

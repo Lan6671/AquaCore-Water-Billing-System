@@ -4,8 +4,7 @@ import axios from "axios";
 import { Eye, EyeOff, Droplets } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
-const API_BASE_URL =
-  "https://aquacore-water-billing-system.onrender.com";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const LoginPage = () => {
   const [username, setUsername] = useState("");

@@ -1,0 +1,59 @@
+import axios from "axios";
+
+const TOKEN_KEY = "aquacore_access_token";
+const USER_KEY = "aquacore_user";
+
+const ALLOWED_ORIGINS = new Set([
+  "http://127.0.0.1:8000",
+  "http://localhost:8000",
+  "https://aquacore-water-billing-system.onrender.com",
+]);
+
+function getRequestUrl(config) {
+  const base = config?.baseURL || window.location.origin;
+  return new URL(config?.url || "", base);
+}
+
+// Existing JWT request attachment
+axios.interceptors.request.use((config) => {
+  const url = getRequestUrl(config);
+  const token = sessionStorage.getItem(TOKEN_KEY);
+
+  if (token && ALLOWED_ORIGINS.has(url.origin)) {
+    config.headers.set("Authorization", `Bearer ${token}`);
+  }
+
+  return config;
+});
+
+// Handle rejected authenticated sessions
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401 && error.config) {
+      const url = getRequestUrl(error.config);
+      const token = sessionStorage.getItem(TOKEN_KEY);
+      const sentAuthorization =
+        error.config.headers?.get?.("Authorization");
+
+      const isAuthenticatedRequest =
+        token &&
+        sentAuthorization === `Bearer ${token}`;
+
+      if (
+        ALLOWED_ORIGINS.has(url.origin) &&
+        url.pathname !== "/auth/login" &&
+        isAuthenticatedRequest
+      ) {
+        sessionStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
+
+        if (window.location.pathname !== "/login") {
+          window.location.replace("/login");
+        }
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
