@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react";
 import DashboardCard from "../components/DashboardCard";
 
@@ -7,13 +8,13 @@ function PenaltyReport() {
   const [search, setSearch] = useState("");
 
   const loadReport = () => {
-    fetch("https://aquacore-water-billing-system.onrender.com/penalties/report/details")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/penalties/report/details`)
       .then((response) => response.json())
       .then((data) => {
         setPenalties(data);
       });
 
-    fetch("https://aquacore-water-billing-system.onrender.com/penalties/report/summary")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/penalties/report/summary`)
       .then((response) => response.json())
       .then((data) => {
         setSummary(data);

@@ -5,7 +5,7 @@ function WaterBillReport() {
 
   const generateWaterBill = () => {
     window.open(
-      `https://aquacore-water-billing-system.onrender.com/reports/water-bill/${billingId}/pdf`,
+      `${import.meta.env.VITE_API_BASE_URL}/reports/water-bill/${billingId}/pdf`,
       "_blank"
     );
   };

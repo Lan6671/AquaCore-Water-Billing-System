@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react";
 import DashboardCard from "../components/DashboardCard";
 
@@ -6,7 +7,7 @@ function UnpaidBillsReport() {
   const [search, setSearch] = useState("");
 
   const loadReport = () => {
-    fetch("https://aquacore-water-billing-system.onrender.com/reports/unpaid-bills")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/reports/unpaid-bills`)
       .then((response) => response.json())
       .then((data) => {
         console.log("UNPAID BILLS", data);

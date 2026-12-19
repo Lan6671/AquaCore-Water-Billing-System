@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react";
 import DashboardCard from "../components/DashboardCard";
 
@@ -9,13 +10,13 @@ function CollectionReport() {
   const [dateTo, setDateTo] = useState("");
 
   const loadCollections = () => {
-    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/daily-collection")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/dashboard/daily-collection`)
       .then((response) => response.json())
       .then((data) => {
         setDailyCollections(data);
       });
 
-    fetch("https://aquacore-water-billing-system.onrender.com/dashboard/recent-collections")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/dashboard/recent-collections`)
       .then((response) => response.json())
       .then((data) => {
         setRecentCollections(data);

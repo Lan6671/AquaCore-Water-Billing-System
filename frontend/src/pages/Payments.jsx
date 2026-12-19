@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react";
 import PageHeader from "../components/crud/PageHeader";
 import SearchBar from "../components/crud/SearchBar";
@@ -8,7 +9,7 @@ function Payments() {
   const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
-    fetch("https://aquacore-water-billing-system.onrender.com/payments/")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/payments/`)
       .then((response) => response.json())
       .then((data) => {
         setPayments(data);
@@ -17,7 +18,7 @@ function Payments() {
         console.error("Error loading payments:", error);
       });
 
-    fetch("https://aquacore-water-billing-system.onrender.com/customers/")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/customers/`)
       .then((response) => response.json())
       .then((data) => {
         setCustomers(data);

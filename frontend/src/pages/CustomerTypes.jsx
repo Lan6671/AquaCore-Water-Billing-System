@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react"
 
 function CustomerTypes() {
@@ -5,7 +6,7 @@ function CustomerTypes() {
   const [showForm, setShowForm] = useState(false)
 
   useEffect(() => {
-    fetch("https://aquacore-water-billing-system.onrender.com/customer-types/")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/customer-types/`)
       .then((response) => response.json())
       .then((data) => {
         setCustomerTypes(data)

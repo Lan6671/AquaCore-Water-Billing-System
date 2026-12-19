@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react";
 import DashboardCard from "../components/DashboardCard";
 
@@ -6,7 +7,7 @@ function AgingReport() {
   const [search, setSearch] = useState("");
 
   const loadAgingReport = () => {
-    fetch("https://aquacore-water-billing-system.onrender.com/reports/aging")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/reports/aging`)
       .then((response) => response.json())
       .then((data) => {
         console.log("AGING REPORT", data);

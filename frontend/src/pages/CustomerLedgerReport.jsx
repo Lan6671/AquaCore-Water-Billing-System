@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react";
 import DashboardCard from "../components/DashboardCard";
 
@@ -6,7 +7,7 @@ function CustomerLedgerReport() {
   const [customerId, setCustomerId] = useState(1);
 
   const loadLedger = () => {
-    fetch(`https://aquacore-water-billing-system.onrender.com/reports/ledger/${customerId}`)
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/reports/ledger/${customerId}`)
       .then((response) => response.json())
       .then((data) => {
         setLedgerData(data);

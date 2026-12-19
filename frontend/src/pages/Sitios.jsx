@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react"
 
 function Sitios() {
@@ -5,7 +6,7 @@ function Sitios() {
   const [showForm, setShowForm] = useState(false)
 
   useEffect(() => {
-    fetch("https://aquacore-water-billing-system.onrender.com/sitios/")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/sitios/`)
       .then((response) => response.json())
       .then((data) => {
         setSitios(data)

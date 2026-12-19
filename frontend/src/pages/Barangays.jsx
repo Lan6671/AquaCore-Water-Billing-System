@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react";
 import PageHeader from "../components/crud/PageHeader";
 import SearchBar from "../components/crud/SearchBar";
@@ -7,7 +8,7 @@ function Barangays() {
   const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
-    fetch("https://aquacore-water-billing-system.onrender.com/barangays/")
+    authFetch(`${import.meta.env.VITE_API_BASE_URL}/barangays/`)
       .then((response) => response.json())
       .then((data) => {
         setBarangays(data);

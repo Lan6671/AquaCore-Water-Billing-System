@@ -1,3 +1,4 @@
+import { authFetch } from "../authFetch";
 import { useEffect, useState } from "react";
 import PageHeader from "../components/crud/PageHeader";
 import SearchBar from "../components/crud/SearchBar";
@@ -7,7 +8,7 @@ function MeterReadings() {
   const [serviceConnections, setServiceConnections] = useState([]);
   const [showForm, setShowForm] = useState(false);
   useEffect(() => {
-  fetch("https://aquacore-water-billing-system.onrender.com/meter-readings/")
+  authFetch(`${import.meta.env.VITE_API_BASE_URL}/meter-readings/`)
     .then((response) => response.json())
     .then((data) => {
       setReadings(data);
@@ -19,7 +20,7 @@ function MeterReadings() {
       );
     });
 
-  fetch("https://aquacore-water-billing-system.onrender.com/service-connections/")
+  authFetch(`${import.meta.env.VITE_API_BASE_URL}/service-connections/`)
     .then((response) => response.json())
     .then((data) => {
       setServiceConnections(data);
