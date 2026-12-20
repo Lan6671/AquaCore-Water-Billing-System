@@ -7,6 +7,13 @@ const ALLOWED_API_ORIGINS = new Set([
   "https://aquacore-water-billing-system.onrender.com",
 ]);
 
+const WRITE_METHODS = new Set([
+  "POST",
+  "PUT",
+  "PATCH",
+  "DELETE",
+]);
+
 export async function authFetch(input, options = {}) {
   const requestUrl =
     input instanceof Request ? input.url : String(input);
@@ -18,8 +25,45 @@ export async function authFetch(input, options = {}) {
       (input instanceof Request ? input.headers : undefined)
   );
 
+  const method = (
+    options.method ??
+    (input instanceof Request ? input.method : "GET")
+  ).toUpperCase();
+
   const token = sessionStorage.getItem(TOKEN_KEY);
   const isAllowedAPI = ALLOWED_API_ORIGINS.has(url.origin);
+
+  // =====================================================
+  // DEMO READ-ONLY PROTECTION
+  // =====================================================
+
+  let currentUser = null;
+
+  try {
+    const storedUser = localStorage.getItem(USER_KEY);
+
+    if (storedUser) {
+      currentUser = JSON.parse(storedUser);
+    }
+  } catch {
+    currentUser = null;
+  }
+
+  const isDemo = currentUser?.role_code === "DEMO";
+
+  if (
+    isDemo &&
+    isAllowedAPI &&
+    WRITE_METHODS.has(method)
+  ) {
+    throw new Error(
+      "DEMO account is read-only. Data modifications are disabled."
+    );
+  }
+
+  // =====================================================
+  // AUTHENTICATION
+  // =====================================================
 
   if (token && isAllowedAPI) {
     headers.set("Authorization", `Bearer ${token}`);
@@ -29,6 +73,10 @@ export async function authFetch(input, options = {}) {
     ...options,
     headers,
   });
+
+  // =====================================================
+  // SESSION EXPIRATION HANDLING
+  // =====================================================
 
   if (
     response.status === 401 &&

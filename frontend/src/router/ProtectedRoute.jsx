@@ -23,7 +23,7 @@ export default function ProtectedRoute({
     );
   }
 
-  // Administrator has full frontend route access
+  // ADMIN: full access
   if (user.role_code === "ADMIN") {
     return <Outlet />;
   }

@@ -1,7 +1,7 @@
 """
 AquaCore - Consolidated RBAC Authorization Policy
 
-Stage 3: Centralized API Permissions
+Stage 4: Secure Read-Only Demo Access
 
 Security principles:
 - Explicit role authorization
@@ -9,6 +9,7 @@ Security principles:
 - Default deny
 - Protected financial transactions
 - Administrative access preservation
+- Restricted demo access
 """
 
 # =====================================================
@@ -23,6 +24,7 @@ ALL_ROLES = frozenset({
     "METER_READER",
     "AUDITOR",
     "MANAGEMENT",
+    "DEMO",
 })
 
 ADMIN_ONLY = frozenset({"ADMIN"})
@@ -65,6 +67,8 @@ FINANCIAL_READERS = frozenset({
     "CASHIER",
     "AUDITOR",
 })
+
+DEMO_READERS = frozenset({"DEMO"})
 
 MASTER_READERS = (
     MANAGERS
@@ -128,6 +132,37 @@ SERVICE_PREFIXES = (
 )
 
 # =====================================================
+# DEMO READ-ONLY ENDPOINTS
+# =====================================================
+
+DEMO_ALLOWED_PREFIXES = (
+    "/dashboard",
+
+    # Master Files
+    "/zones",
+    "/barangays",
+    "/puroks",
+    "/sitios",
+    "/customers",
+    "/customer-types",
+    "/customer-classes",
+    "/service-connections",
+    "/meters",
+    "/meter-installations",
+    "/rate-schedules",
+
+    # Meter Reading
+    "/reading-batches",
+    "/meter-readings",
+
+    # Billing
+    "/billing-batches",
+    "/billings",
+    "/billing-details",
+    # Reports
+    "/reports",
+)
+# =====================================================
 # HELPERS
 # =====================================================
 
@@ -139,90 +174,59 @@ def matches(path: str, prefixes: tuple) -> bool:
 
 
 # =====================================================
-# CENTRAL AUTHORIZATION POLICY
+# STANDARD AUTHORIZATION POLICY
 # =====================================================
 
-def allowed_roles(method: str, path: str):
-    method = method.upper()
+def _allowed_roles_standard(method: str, path: str):
 
-    # -------------------------------------------------
     # PUBLIC ENDPOINTS
-    # -------------------------------------------------
-
     if (method, path) in {
         ("POST", "/auth/login"),
         ("GET", "/"),
     }:
         return ALL_ROLES
 
-    # -------------------------------------------------
     # AUTHENTICATED USER PROFILE
-    # -------------------------------------------------
-
     if method == "GET" and path == "/auth/me":
         return ALL_ROLES
 
-    # -------------------------------------------------
     # DIAGNOSTIC ENDPOINT
-    # -------------------------------------------------
-
     if path == "/db-test":
         return frozenset()
 
-    # -------------------------------------------------
     # DASHBOARD
-    # -------------------------------------------------
-
     if matches(path, ("/dashboard",)):
         if method == "GET":
             return ALL_ROLES
-
         return frozenset()
 
-    # -------------------------------------------------
     # CUSTOMER LEDGER
-    # Direct mutation prohibited
-    # -------------------------------------------------
-
     if matches(path, ("/ledger-transactions",)):
         if method == "GET":
             return FINANCIAL_READERS
-
         return frozenset()
 
-    # -------------------------------------------------
     # CASHIER SESSION MANAGEMENT
-    # -------------------------------------------------
-
     if matches(path, ("/cashier-sessions",)):
         if method in {"GET", "POST", "PUT"}:
             return CASHIER_STAFF
-
         return frozenset()
 
-    # -------------------------------------------------
     # FINANCIAL TRANSACTION RECORDS
-    # -------------------------------------------------
-
     if matches(path, FINANCIAL_PREFIXES):
 
         if method == "GET":
             return FINANCIAL_READERS
 
-        # Direct modification prohibited
         if method in {"PUT", "PATCH", "DELETE"}:
             return frozenset()
 
-        # Existing validated creation workflows
         if method == "POST":
             return CASHIER_STAFF
 
         return frozenset()
 
-    # -------------------------------------------------
     # MASTER FILES
-    # -------------------------------------------------
-
     if matches(path, MASTER_PREFIXES):
 
         if method == "GET":
@@ -236,10 +240,7 @@ def allowed_roles(method: str, path: str):
 
         return frozenset()
 
-    # -------------------------------------------------
     # METER READING
-    # -------------------------------------------------
-
     if matches(path, READING_PREFIXES):
 
         if method == "GET":
@@ -253,10 +254,7 @@ def allowed_roles(method: str, path: str):
 
         return frozenset()
 
-    # -------------------------------------------------
     # BILLING
-    # -------------------------------------------------
-
     if matches(path, BILLING_PREFIXES):
 
         if method == "GET":
@@ -270,10 +268,7 @@ def allowed_roles(method: str, path: str):
 
         return frozenset()
 
-    # -------------------------------------------------
     # SERVICE CONNECTION LIFECYCLE
-    # -------------------------------------------------
-
     if matches(path, SERVICE_PREFIXES):
 
         if method == "GET":
@@ -287,39 +282,41 @@ def allowed_roles(method: str, path: str):
 
         return frozenset()
 
-    # -------------------------------------------------
     # REPORTING
-    # Existing generic reporting authorization.
-    # Per-report API paths must be verified separately.
-    # -------------------------------------------------
-
     if matches(path, ("/reports",)):
-
         if method == "GET":
             return REPORT_USERS
-
         return frozenset()
 
-    # -------------------------------------------------
     # ATOMIC CASHIER COLLECTION
-    # -------------------------------------------------
-
     if method == "POST" and path == "/cashier/receive-payment":
         return CASHIER_STAFF
 
-    # -------------------------------------------------
     # CASHIER INQUIRY
-    # -------------------------------------------------
-
     if matches(path, ("/cashier",)):
-
         if method == "GET":
             return CASHIER_STAFF
-
         return frozenset()
 
-    # -------------------------------------------------
     # DEFAULT DENY
-    # -------------------------------------------------
-
     return frozenset()
+
+
+# =====================================================
+# CENTRAL AUTHORIZATION ENTRY POINT
+# =====================================================
+
+def allowed_roles(method: str, path: str):
+
+    method = method.upper()
+
+    standard_roles = _allowed_roles_standard(method, path)
+
+    # DEMO: GET REQUESTS ONLY
+    if (
+        method == "GET"
+        and matches(path, DEMO_ALLOWED_PREFIXES)
+    ):
+        return standard_roles | DEMO_READERS
+
+    return standard_roles

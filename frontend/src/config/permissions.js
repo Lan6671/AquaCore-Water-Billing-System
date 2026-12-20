@@ -7,14 +7,19 @@ export const PERMISSIONS = {
     "METER_READER",
     "AUDITOR",
     "MANAGEMENT",
+    "DEMO",
   ],
 
-  MASTER: ["ADMIN"],
+  MASTER: [
+    "ADMIN",
+    "DEMO",
+  ],
 
   SERVICE_CONNECTIONS: [
     "ADMIN",
     "SUPERVISOR",
     "BILLING",
+    "DEMO",
   ],
 
   METER_READINGS: [
@@ -22,12 +27,14 @@ export const PERMISSIONS = {
     "SUPERVISOR",
     "BILLING",
     "METER_READER",
+    "DEMO",
   ],
 
   BILLING: [
     "ADMIN",
     "SUPERVISOR",
     "BILLING",
+    "DEMO",
   ],
 
   PAYMENTS: [
@@ -47,6 +54,7 @@ export const PERMISSIONS = {
     "BILLING",
     "AUDITOR",
     "MANAGEMENT",
+    "DEMO",
   ],
 
   UNPAID_BILLS_REPORT: [
@@ -55,6 +63,7 @@ export const PERMISSIONS = {
     "BILLING",
     "AUDITOR",
     "MANAGEMENT",
+    "DEMO",
   ],
 
   COLLECTION_REPORT: [
@@ -63,6 +72,7 @@ export const PERMISSIONS = {
     "CASHIER",
     "AUDITOR",
     "MANAGEMENT",
+    "DEMO",
   ],
 
   CUSTOMER_LEDGER: [
@@ -71,6 +81,7 @@ export const PERMISSIONS = {
     "CASHIER",
     "AUDITOR",
     "MANAGEMENT",
+    "DEMO",
   ],
 
   SOA_REPORT: [
@@ -78,6 +89,7 @@ export const PERMISSIONS = {
     "SUPERVISOR",
     "AUDITOR",
     "MANAGEMENT",
+    "DEMO",
   ],
 
   WATER_BILL_REPORT: [
@@ -85,6 +97,7 @@ export const PERMISSIONS = {
     "SUPERVISOR",
     "AUDITOR",
     "MANAGEMENT",
+    "DEMO",
   ],
 
   PENALTY_REPORT: [
@@ -93,6 +106,7 @@ export const PERMISSIONS = {
     "BILLING",
     "AUDITOR",
     "MANAGEMENT",
+    "DEMO",
   ],
 };
 

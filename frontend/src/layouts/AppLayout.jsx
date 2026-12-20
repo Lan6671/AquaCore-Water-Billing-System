@@ -64,6 +64,7 @@ const MENU_SECTIONS = [
       "BILLING",
       "CASHIER",
       "METER_READER",
+      "DEMO",
     ],
     items: [
       {
@@ -103,6 +104,7 @@ const MENU_SECTIONS = [
       "CASHIER",
       "AUDITOR",
       "MANAGEMENT",
+      "DEMO",
     ],
     items: [
       {
@@ -173,8 +175,10 @@ export default function AppLayout() {
   const menuClass = "nav-link px-3 py-2 rounded";
 
   // Centralized role access checking
+  // DEMO can view all navigation modules.
   const hasAccess = (roles = []) =>
-    roleCode === "ADMIN" || roles.includes(roleCode);
+    roleCode === "ADMIN" ||
+    roles.includes(roleCode);
 
   return (
     <div className="container-fluid p-0">
