@@ -159,6 +159,7 @@ DEMO_ALLOWED_PREFIXES = (
     "/billing-batches",
     "/billings",
     "/billing-details",
+    "/penalties",
     # Reports
     "/reports",
 )
