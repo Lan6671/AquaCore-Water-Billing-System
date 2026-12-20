@@ -1,240 +1,59 @@
-# AquaCore Water Billing and Collection System
+# AquaCore
+### Water Billing & Collection Management System
 
-AquaCore is a modern Water Billing and Collection System developed for water districts and water utility providers to automate customer management, meter reading, billing, collections, ledger management, penalties, and operational reporting.
+**From business process expertise to modern full-stack development.**
 
-The system is designed using a ledger-based architecture to ensure accuracy, auditability, and transparency of all billing and collection transactions.
+AquaCore is a live, web-based portfolio application for water utility billing and collections. It demonstrates how real-world operational policies can be modeled as structured workflows, relational data, financial controls, and role-restricted application features.
 
----
+**[Open the live application](https://aqua-core-water-billing-system.vercel.app/)** | **[Read the full project story and technical documentation](docs/AQUACORE_PROJECT_DOCUMENTATION.md)**
 
-# System Overview
+> **Demo access:** The application uses controlled authentication and a dedicated DEMO role. Obtain authorized demo credentials from the developer. Do not use administrator credentials for public demonstrations.
 
-AquaCore streamlines the complete water utility workflow:
+## At a Glance
 
-1. Customer Management
-2. Area Management
-3. Service Connections
-4. Meter Reading
-5. Billing Generation
-6. Penalty Processing
-7. Cashier Operations
-8. Official Receipt Generation
-9. Customer Ledger Management
-10. Reports and Analytics
+| Area | Details |
+| --- | --- |
+| Application | Water Billing & Collection Management |
+| Status | Live portfolio demonstration; continuing development |
+| Frontend | React, JavaScript, Vite |
+| Backend | Python, FastAPI, SQLAlchemy |
+| Database | PostgreSQL |
+| Deployment | Vercel, Render, hosted PostgreSQL |
+| Security | Authentication, protected routes, role-based API authorization |
 
----
+## Operational Scope
 
-# Technology Stack
+- Customer and service connection management
+- Meter reading and billing workflows
+- Payment collection and cashier functions
+- Customer account ledger and balance tracking
+- Overdue account and penalty processing
+- Dashboards and management reports
+- Role-based access for operational staff, management, and controlled demonstrations
 
-## Frontend
+AquaCore includes policy-driven financial logic, such as **principal-first payment application** and **non-compounding penalties** calculated at **5% of the applicable current bill balance**, limited to **one assessment per billing**.
 
-- React
-- Bootstrap
-- Axios
+## The Experience Behind the Project
 
-## Backend
+AquaCore builds on the developer's earlier experience independently designing a computerized billing and collection system for a water utility using **FoxPro for Windows**. The earlier system reached full operational functionality, including reports, in approximately two years and was continuously improved during nearly eight years of operational use.
 
-- FastAPI
-- SQLAlchemy
-- Pydantic
+The developer reports that this computerization helped improve posting timeliness, receivables monitoring, collection of overdue accounts, and management reporting. The organization achieved a reported **101% collection efficiency** during that earlier period. **This is a historical achievement, not a measured result of the AquaCore demo.**
 
-## Database
+The central principle remains: **Understand the business, define the rules, design the data, then implement the software.**
 
-- PostgreSQL
+## Current State and Next Direction
 
----
+The application is deployed and has implemented operational modules and access controls. It remains a **functional portfolio demonstration**, not a claim of fully certified production readiness.
 
-# Core Features
+Planned areas include expanded analytics, potential HR/inventory/accounting integrations, and **responsible AI-assisted analysis and reporting**. These are roadmap items, **not currently advertised as implemented features**.
 
-## Customer Management
+## Learn More
 
-- Customer Registration
-- Customer Profile Management
-- Customer Status Tracking
-- Customer Search
+Read **[AquaCore Project Documentation](docs/AQUACORE_PROJECT_DOCUMENTATION.md)** for the complete background, business transformation story, system design, technology architecture, security milestones, and roadmap.
 
-## Area Management
+## Developer
 
-- Zones
-- Barangays
-- Puroks
-- Sitios
+**Rollan Garcia**  
+Systems Analysis & Design | Business Process Modeling | Full-Stack Development
 
-## Service Connections
-
-- Water Connection Information
-- Meter Installation Tracking
-- Account Classification
-
-## Meter Reading
-
-- Zone-Based Reading Schedule
-- Reading Batch Management
-- Consumption Calculation
-
-## Billing Engine
-
-- Automated Billing Generation
-- Consumption-Based Billing
-- Billing Adjustments
-- Billing History
-
-## Penalty Engine
-
-- Automatic Penalty Identification
-- 5% Penalty Processing
-- Due Date Monitoring
-- Ledger Posting
-- Penalty Reporting
-
-## Cashier Operations
-
-- Customer Search
-- Current Bill Inquiry
-- Penalty Inquiry
-- Payment Processing
-- Official Receipt Generation
-- Official Receipt Inquiry
-
-## Ledger Management
-
-- Billing Entries
-- Payment Entries
-- Penalty Entries
-- Debit Adjustments
-- Credit Adjustments
-- Running Balance Monitoring
-
-## Reports
-
-- Dashboard Analytics
-- Aging Report
-- Unpaid Bills Report
-- Collection Report
-- Customer Ledger
-- Statement of Account (SOA)
-- Water Bill
-- Penalty Report
-
----
-
-# System Architecture
-
-Frontend
-
-React + Bootstrap
-
-↓
-
-REST API
-
-FastAPI
-
-↓
-
-Business Services
-
-- Billing Engine
-- Penalty Engine
-- Cashier Engine
-- Ledger Engine
-
-↓
-
-Database
-
-PostgreSQL
-
----
-
-# Business Rules
-
-## Billing
-
-- Billing is generated based on actual meter readings.
-- Billing schedules follow zone-based processing.
-
-## Penalties
-
-- Penalty Rate: 5%
-- One penalty per billing
-- Non-compounding penalty
-- Penalty Date = Billing Date + 15 Days
-- Weekend penalty dates move to Monday
-- Penalties are posted directly to the Ledger
-
-## Ledger
-
-The Ledger serves as the single source of truth for all account balances.
-
-All financial transactions are recorded through ledger entries:
-
-- Billings
-- Payments
-- Penalties
-- Adjustments
-
----
-
-# Screenshots
-
-## Dashboard
-
-[Insert Dashboard Screenshot]
-
-## Billing
-
-[Insert Billing Screenshot]
-
-## Cashier
-
-[Insert Cashier Screenshot]
-
-## Penalty Report
-
-[Insert Penalty Report Screenshot]
-
-## Statement of Account
-
-[Insert SOA Screenshot]
-
-## Water Bill
-
-[Insert Water Bill Screenshot]
-
----
-
-# Demo Database
-
-A demo database is included to demonstrate:
-
-- Active Accounts
-- Fully Paid Accounts
-- Partially Paid Accounts
-- Overdue Accounts
-- Advance Payments
-- Overpayments
-- Penalty Scenarios
-
----
-
-# Installation
-
-Refer to:
-
-INSTALLATION_GUIDE.md
-
----
-
-# Author
-
-Developed as a portfolio-quality full-stack application demonstrating:
-
-- Systems Analysis and Design
-- Database Design
-- API Development
-- Business Rule Implementation
-- Financial Ledger Processing
-- Reporting Systems
-- User Interface Development
-
----
+*Portfolio project. Continued development and refinement are ongoing.*
