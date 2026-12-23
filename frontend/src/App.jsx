@@ -1,3 +1,4 @@
+import "./apiAuth";
 import AppRouter from "./router/AppRouter";
 
 function App() {
